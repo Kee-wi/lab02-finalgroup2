@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact Us | TaskFlow - Group 4</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f6fa;
+            color: #252640;
+        }
+
+        .navbar {
+            background-color: #25264a;
+            padding: 16px 0;
+        }
+
+        .navbar-brand {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .navbar-brand:hover {
+            color: #c9c5ff;
+        }
+
+        .nav-link {
+            color: #e2e2f0;
+            margin-left: 15px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #a99cff;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #25264a, #6254c8);
+            color: white;
+            padding: 75px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #e2e0ff;
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.7;
+        }
+
+        .contact-section {
+            padding: 70px 0;
+        }
+
+        .section-title {
+            font-weight: bold;
+            color: #25264a;
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            color: #77788b;
+            margin-bottom: 40px;
+        }
+
+        .member-card {
+            background-color: white;
+            border: none;
+            border-radius: 14px;
+            padding: 35px 20px;
+            height: 100%;
+            text-align: center;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .member-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(45, 39, 100, 0.12);
+        }
+
+        .member-icon {
+            width: 75px;
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #eeecff;
+            color: #6254c8;
+            font-size: 35px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+        }
+
+        .member-card h5 {
+            font-weight: bold;
+            color: #25264a;
+            margin-bottom: 12px;
+        }
+
+        .member-card p {
+            color: #77788b;
+            margin-bottom: 18px;
+            word-break: break-word;
+        }
+
+        .email-link {
+            color: #6254c8;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .email-link:hover {
+            color: #25264a;
+            text-decoration: underline;
+        }
+
+        footer {
+            background-color: #25264a;
+            color: white;
+            padding: 22px 0;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        footer p {
+            margin: 0;
+            color: #d0cfe0;
+            font-size: 14px;
+        }
+
+       
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 18px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .contact-section {
+                padding: 50px 15px;
+            }
+        }
+
+        /* Center the fourth member card on desktop */
+        @media (min-width: 992px) {
+            .member-card-wrapper:last-child:nth-child(3n + 1) {
+                margin-left: 33.333333%;
+            }
+        }
+    
+    </style>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-check2-square me-2"></i>TaskFlow
+            </a>
+
+            <button class="navbar-toggler bg-light" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav"
+                aria-controls="navbarNav"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#features">Features</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="contact.html">Contact</a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container">
+
+            <h1>Meet Our Team</h1>
+
+            <p>
+                Get to know the people behind TaskFlow!
+                Feel free to contact any of our Group 4 members
+                through their email addresses.
+            </p>
+
+        </div>
+    </header>
+
+    <!-- Contact Section -->
+    <main class="contact-section">
+        <div class="container">
+
+            <div class="text-center">
+                <h2 class="section-title">Group 4 Members</h2>
+
+                <p class="section-description">
+                    Here are the members who worked together
+                    to develop TaskFlow.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <!-- Member 1 -->
+                <div class="col-12 col-md-6 col-lg-4 member-card-wrapper">
+                    <div class="member-card">
+                        <div class="member-icon">
+                            <i class="bi bi-person-fill"></i>
+                        </div>
+
+                        <h5>Cyrus Jake Camalla</h5>
+
+                        <p>
+                            <i class="bi bi-envelope me-2"></i>
+                            mcjlcamalla@tip.edu.ph
+                        </p>
+
+                        <a href="mailto:mcjlcamalla@tip.edu.ph" class="email-link">
+                            Send Email
+                            <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Member 2 -->
+                <div class="col-12 col-md-6 col-lg-4 member-card-wrapper">
+                    <div class="member-card">
+                        <div class="member-icon">
+                            <i class="bi bi-person-fill"></i>
+                        </div>
+
+                        <h5>Kate russel Adonis</h5>
+
+                        <p>
+                            <i class="bi bi-envelope me-2"></i>
+                            mkradonis@tip.edu.ph
+                        </p>
+
+                        <a href="mailto:mkradonis@tip.edu.ph" class="email-link">
+                            Send Email
+                            <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Member 3 -->
+                <div class="col-12 col-md-6 col-lg-4 member-card-wrapper">
+                    <div class="member-card">
+                        <div class="member-icon">
+                            <i class="bi bi-person-fill"></i>
+                        </div>
+
+                        <h5>Jferson Bolasa</h5>
+
+                        <p>
+                            <i class="bi bi-envelope me-2"></i>
+                            mjfbolasa@tip.edu.ph
+                        </p>
+
+                        <a href="mailto:mjfbolasa@tip.edu.ph" class="email-link">
+                            Send Email
+                            <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Member 4 -->
+                <div class="col-12 col-md-6 col-lg-4 member-card-wrapper">
+                    <div class="member-card">
+                        <div class="member-icon">
+                            <i class="bi bi-person-fill"></i>
+                        </div>
+
+                        <h5>John Patrick Cayanan</h5>
+
+                        <p>
+                            <i class="bi bi-envelope me-2"></i>
+                            mjpcayanan@tip.edu.ph
+                        </p>
+
+                        <a href="mailto:mjpcayanan@tip.edu.ph" class="email-link">
+                            Send Email
+                            <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+               
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>
+                &copy; 2026 Group 4 - TaskFlow.
+                All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
