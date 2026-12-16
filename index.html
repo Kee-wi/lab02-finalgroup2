@@ -1,10 +1,14 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>TaskFlow | Group 4</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -13,165 +17,319 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f5f6fa;
-            color: #252640;
+        /* ---------- Design tokens ---------- */
+        :root {
+            --ink: #14202e;
+            --ink-soft: #2b3a4d;
+            --muted: #566476;
+            --line: #dde4ec;
+            --bg: #f3f6f9;
+            --surface: #ffffff;
+            --accent: #3ddc9f;       /* bright green, used on dark backgrounds */
+            --accent-deep: #0a7d56;  /* darker green, used for text on light backgrounds */
+            --amber: #f2a516;
+            --blue: #3b6fe0;
+            --radius: 12px;
+            --font-display: "Bricolage Grotesque", "Segoe UI", Arial, sans-serif;
+            --font-body: "DM Sans", "Segoe UI", Arial, sans-serif;
         }
 
-        /* Navbar */
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: var(--font-display);
+            letter-spacing: -0.01em;
+        }
+
+        a:focus-visible,
+        .btn:focus-visible,
+        .navbar-toggler:focus-visible {
+            outline: 3px solid var(--blue);
+            outline-offset: 3px;
+            box-shadow: none;
+        }
+
+        /* ---------- Navbar ---------- */
         .navbar {
-            background-color: #25264a;
-            padding: 16px 0;
+            background-color: var(--surface);
+            border-bottom: 1px solid var(--line);
+            padding: 14px 0;
         }
 
         .navbar-brand {
-            color: white;
-            font-size: 24px;
-            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-display);
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--ink);
         }
 
         .navbar-brand:hover {
-            color: #c9c5ff;
+            color: var(--ink);
+        }
+
+        .brand-mark {
+            width: 34px;
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--ink);
+            color: var(--accent);
+            border-radius: 9px;
+            font-size: 18px;
         }
 
         .nav-link {
-            color: #e2e2f0;
-            margin-left: 15px;
+            color: var(--ink-soft);
+            font-weight: 500;
+            margin-left: 8px;
+            padding: 8px 14px !important;
+            border-radius: 8px;
         }
 
-        .nav-link:hover,
+        .nav-link:hover {
+            color: var(--ink);
+            background-color: var(--bg);
+        }
+
         .nav-link.active {
-            color: #a99cff;
+            color: var(--accent-deep);
+            background-color: #e6f7f0;
+            font-weight: 700;
         }
 
-        /* Hero Section */
+        /* ---------- Hero ---------- */
         .hero {
-            background: linear-gradient(135deg, #25264a, #6254c8);
-            color: white;
-            padding: 85px 20px;
-            text-align: center;
+            background-color: var(--ink);
+            background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+            background-size: 22px 22px;
+            color: #fff;
+            padding: 90px 0;
         }
 
         .hero h1 {
-            font-size: 48px;
-            font-weight: bold;
-            margin-bottom: 20px;
+            font-size: clamp(38px, 5.5vw, 62px);
+            font-weight: 800;
+            line-height: 1.05;
+            margin-bottom: 22px;
         }
 
         .hero p {
             font-size: 18px;
-            color: #e2e0ff;
-            max-width: 650px;
-            margin: 0 auto 30px;
-            line-height: 1.7;
+            color: #c3cedb;
+            max-width: 520px;
+            margin-bottom: 34px;
         }
 
         .hero .btn {
-            background-color: white;
-            color: #5144b4;
+            background-color: var(--accent);
+            color: var(--ink);
             border: none;
-            padding: 12px 28px;
-            font-weight: bold;
-            border-radius: 8px;
+            padding: 13px 28px;
+            font-weight: 700;
+            border-radius: 10px;
+            transition: background-color 0.2s;
         }
 
         .hero .btn:hover {
-            background-color: #e9e6ff;
+            background-color: #7aeabf;
+            color: var(--ink);
         }
 
-        /* Feature Section */
+        /* Decorative task list in the hero */
+        .task-preview {
+            background-color: var(--surface);
+            color: var(--ink);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+            max-width: 420px;
+            margin-left: auto;
+        }
+
+        .task-preview-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .task-preview-head span {
+            font-family: var(--font-body);
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--muted);
+        }
+
+        .task-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 0;
+            border-top: 1px solid var(--line);
+            font-weight: 500;
+        }
+
+        .task-check {
+            flex-shrink: 0;
+            width: 22px;
+            height: 22px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #b6c2d0;
+            border-radius: 6px;
+            font-size: 14px;
+            color: transparent;
+        }
+
+        .task-row.done .task-check {
+            background-color: var(--accent-deep);
+            border-color: var(--accent-deep);
+            color: #fff;
+        }
+
+        .task-row.done .task-name {
+            color: var(--muted);
+            text-decoration: line-through;
+        }
+
+        .task-tag {
+            margin-left: auto;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .tag-urgent {
+            background-color: #fdeccd;
+            color: #7a4b00;
+        }
+
+        .tag-later {
+            background-color: #e3ebfb;
+            color: #1f3f94;
+        }
+
+        /* ---------- Features ---------- */
         .features {
-            padding: 70px 0;
+            padding: 88px 0;
         }
 
         .section-title {
-            font-weight: bold;
-            color: #25264a;
+            font-size: clamp(28px, 3.5vw, 38px);
+            font-weight: 800;
+            color: var(--ink);
             margin-bottom: 12px;
         }
 
         .section-description {
-            color: #77788b;
-            margin-bottom: 40px;
+            color: var(--muted);
+            font-size: 17px;
+            max-width: 520px;
+            margin: 0 auto 48px;
         }
 
-        /* Cards */
         .feature-card {
-            background-color: white;
-            border: none;
-            border-radius: 14px;
-            padding: 30px 22px;
+            background-color: var(--surface);
+            border: 1px solid var(--line);
+            border-top: 4px solid var(--card-color, var(--accent-deep));
+            border-radius: var(--radius);
+            padding: 32px 26px;
             height: 100%;
-            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
-            transition: transform 0.3s, box-shadow 0.3s;
+            transition: border-color 0.2s;
         }
 
         .feature-card:hover {
-            transform: translateY(-7px);
-            box-shadow: 0 10px 25px rgba(45, 39, 100, 0.12);
+            border-right-color: var(--card-color);
+            border-bottom-color: var(--card-color);
+            border-left-color: var(--card-color);
         }
 
+        .card-green { --card-color: #0e9f6e; --card-tint: #e2f6ee; --card-ink: #0a7d56; }
+        .card-amber { --card-color: #f2a516; --card-tint: #fdf1d6; --card-ink: #8a5a00; }
+        .card-blue  { --card-color: #3b6fe0; --card-tint: #e3ebfb; --card-ink: #1f3f94; }
+
         .feature-icon {
-            width: 58px;
-            height: 58px;
+            width: 52px;
+            height: 52px;
             display: flex;
             align-items: center;
             justify-content: center;
-            background-color: #eeecff;
-            color: #6254c8;
-            font-size: 27px;
+            background-color: var(--card-tint);
+            color: var(--card-ink);
+            font-size: 25px;
             border-radius: 12px;
             margin-bottom: 22px;
         }
 
         .feature-card h5 {
-            font-weight: bold;
-            margin-bottom: 12px;
-            color: #25264a;
+            font-size: 21px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--ink);
         }
 
         .feature-card p {
-            color: #77788b;
-            line-height: 1.7;
+            color: var(--muted);
             margin-bottom: 0;
         }
 
-        /* Footer */
+        /* ---------- Footer ---------- */
         footer {
-            background-color: #25264a;
-            color: white;
-            padding: 22px 0;
+            background-color: var(--ink);
+            padding: 24px 0;
             text-align: center;
             margin-top: auto;
         }
 
         footer p {
             margin: 0;
-            color: #d0cfe0;
+            color: #b9c4d2;
             font-size: 14px;
         }
 
-        /* Mobile Responsive */
-        @media (max-width: 768px) {
+        /* ---------- Responsive ---------- */
+        @media (max-width: 991px) {
             .hero {
-                padding: 65px 18px;
+                padding: 64px 0;
             }
 
-            .hero h1 {
-                font-size: 36px;
+            .task-preview {
+                margin: 48px auto 0;
             }
+        }
 
+        @media (max-width: 576px) {
             .hero p {
                 font-size: 16px;
             }
 
             .features {
-                padding: 50px 15px;
+                padding: 56px 0;
             }
 
-            .feature-card {
-                padding: 25px 20px;
+            .task-preview {
+                padding: 18px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
             }
         }
     </style>
@@ -184,10 +342,10 @@
         <div class="container">
 
             <a class="navbar-brand" href="index.html">
-                <i class="bi bi-check2-square me-2"></i>TaskFlow
+                <span class="brand-mark"><i class="bi bi-check2-square"></i></span>TaskFlow
             </a>
 
-            <button class="navbar-toggler bg-light" type="button"
+            <button class="navbar-toggler" type="button"
                 data-bs-toggle="collapse"
                 data-bs-target="#navbarNav"
                 aria-controls="navbarNav"
@@ -219,20 +377,56 @@
     <!-- Hero / Heading -->
     <header class="hero">
         <div class="container">
+            <div class="row align-items-center">
 
-            <h1>Manage Tasks. Achieve More.</h1>
+                <div class="col-lg-6">
+                    <h1>Manage Tasks. Achieve More.</h1>
 
-            <p>
-                Welcome to TaskFlow! Organize projects, assign tasks,
-                and track your team's progress in one simple workspace.
-                Stay productive and never miss a deadline.
-            </p>
+                    <p>
+                        Welcome to TaskFlow! Organize projects, assign tasks,
+                        and track your team's progress in one simple workspace.
+                        Stay productive and never miss a deadline.
+                    </p>
 
-            <a href="#features" class="btn btn-lg">
-                Explore Features
-                <i class="bi bi-arrow-right ms-2"></i>
-            </a>
+                    <a href="#features" class="btn btn-lg">
+                        Explore Features
+                        <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                </div>
 
+                <!-- Decorative preview of a task list -->
+                <div class="col-lg-6" aria-hidden="true">
+                    <div class="task-preview">
+                        <div class="task-preview-head">
+                            This week
+                            <span>2 of 4 done</span>
+                        </div>
+
+                        <div class="task-row done">
+                            <span class="task-check"><i class="bi bi-check-lg"></i></span>
+                            <span class="task-name">Draft project brief</span>
+                        </div>
+
+                        <div class="task-row done">
+                            <span class="task-check"><i class="bi bi-check-lg"></i></span>
+                            <span class="task-name">Review task board</span>
+                        </div>
+
+                        <div class="task-row">
+                            <span class="task-check"></span>
+                            <span class="task-name">Send progress report</span>
+                            <span class="task-tag tag-urgent">Due Friday</span>
+                        </div>
+
+                        <div class="task-row">
+                            <span class="task-check"></span>
+                            <span class="task-name">Plan team meeting</span>
+                            <span class="task-tag tag-later">Next week</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
         </div>
     </header>
 
@@ -253,7 +447,7 @@
 
                 <!-- Card 1 -->
                 <div class="col-12 col-md-6 col-lg-4">
-                    <div class="feature-card">
+                    <div class="feature-card card-green">
 
                         <div class="feature-icon">
                             <i class="bi bi-kanban"></i>
@@ -271,7 +465,7 @@
 
                 <!-- Card 2 -->
                 <div class="col-12 col-md-6 col-lg-4">
-                    <div class="feature-card">
+                    <div class="feature-card card-amber">
 
                         <div class="feature-icon">
                             <i class="bi bi-phone"></i>
@@ -289,7 +483,7 @@
 
                 <!-- Card 3 -->
                 <div class="col-12 col-md-6 col-lg-4">
-                    <div class="feature-card">
+                    <div class="feature-card card-blue">
 
                         <div class="feature-icon">
                             <i class="bi bi-graph-up-arrow"></i>
@@ -310,7 +504,7 @@
     </main>
 
     <!-- Footer -->
-    <footer id="contact">
+    <footer>
         <div class="container">
             <p>
                 &copy; 2026 Group 4 - TaskFlow.
